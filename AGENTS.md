@@ -35,7 +35,7 @@ Every fact lives in exactly one of these; the others link to it.
 
 - `src/main/java/com/vaadin/starter/skeleton/` — the whole app, one package; `Main` is the entry point.
 - `src/main/resources/webapp/` — static files served from the web root (`styles.css`, icons) and the `ROOT` marker.
-- `src/main/frontend/`, `src/main/bundles/` — Vaadin-generated: the frontend entry page and `prod.bundle`, the pre-compiled production bundle that spares the build an npm run; commit it when a build rewrites it.
+- `src/main/frontend/` — Vaadin-generated: the frontend entry page; the frontend bundles Vaadin writes to `src/main/bundles/` and `src/main/dev-bundle/` are git-ignored.
 - `src/main/assembly/zip.xml`, `src/main/scripts/app` — the distribution: `lib/` with every runtime jar, `bin/app` building the classpath from it.
 - `src/test/java/com/vaadin/starter/skeleton/` — the browserless tests.
 - `Dockerfile` — two stages: builds the tar.gz, then runs `bin/app` on port 8080; the build and run commands are in its header.
