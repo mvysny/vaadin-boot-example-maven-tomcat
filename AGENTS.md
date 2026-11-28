@@ -35,7 +35,6 @@ Every fact lives in exactly one of these; the others link to it.
 
 - `src/main/java/com/vaadin/starter/skeleton/` — the whole app, one package; `Main` is the entry point.
 - `src/main/resources/webapp/` — static files served from the web root (`styles.css`, icons) and the `ROOT` marker.
-- `src/main/frontend/` — Vaadin-generated: the frontend entry page; the frontend bundles Vaadin writes to `src/main/bundles/` and `src/main/dev-bundle/` are git-ignored.
 - `src/main/assembly/zip.xml`, `src/main/scripts/app` — the distribution: `lib/` with every runtime jar, `bin/app` building the classpath from it.
 - `src/test/java/com/vaadin/starter/skeleton/` — the browserless tests.
 - `Dockerfile` — two stages: builds the tar.gz, then runs `bin/app` on port 8080; the build and run commands are in its header.
@@ -45,6 +44,7 @@ Every fact lives in exactly one of these; the others link to it.
 - **Java 21 language level.** The README promises "Requires Java 21+", so no language feature or API newer than 21.
 - **Logging: SLF4J into `slf4j-simple`**, levels in `src/main/resources/simplelogger.properties`; quiet a chatty library with its own logger line, not the root level.
 - **Nullability is annotated** with JetBrains `@NotNull` / `@Nullable` on public signatures.
+- **No custom frontend files under `src/main/frontend/`**, not even `index.html`: the build then reuses Vaadin's pre-built production bundle and never runs npm or fetches Node.
 
 ## Commands
 
