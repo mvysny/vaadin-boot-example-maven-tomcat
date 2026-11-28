@@ -41,7 +41,7 @@ Every fact lives in exactly one of these; the others link to it.
 
 ## Conventions
 
-- **Java 21 language level.** The README promises "Requires Java 21+", so no language feature or API newer than 21.
+- **Java 21 through `maven.compiler.release`.** The README promises "Requires Java 21+", so the release stays 21 whatever JDK builds it.
 - **Logging: SLF4J into `slf4j-simple`**, levels in `src/main/resources/simplelogger.properties`; quiet a chatty library with its own logger line, not the root level.
 - **Nullability is annotated** with JetBrains `@NotNull` / `@Nullable` on public signatures.
 - **No custom frontend files under `src/main/frontend/`**, not even `index.html`: the build then reuses Vaadin's pre-built production bundle and never runs npm or fetches Node.
