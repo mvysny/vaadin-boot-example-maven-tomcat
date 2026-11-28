@@ -28,3 +28,10 @@ jobs:
     - name: Build with Maven
       run: ./mvnw -C -B -e -V clean install -Pproduction
 
+  design-docs:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - name: Doc-layer checks
+      run: design/verify_design_tripwires.sh
+
