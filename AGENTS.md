@@ -52,7 +52,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `./mvnw -C package` — the tests, then `target/vaadin-boot-example-maven-1.0-SNAPSHOT-zip.zip` and `.tar.gz`; unpack one and run `bin/app`.
 - `./mvnw -C compile exec:java` — dev mode on http://localhost:8080; running `Main` from the IDE does the same.
 - `design/verify_design_tripwires.sh` — the doc-layer checks.
-- CI (`.github/workflows/maven.yml`, on push and pull request): `./mvnw -C -B -e -V clean install -Pproduction` on JDK 21 and 25, and the doc-layer checks in a job of their own.
+- CI (`.github/workflows/maven.yml`, on push and pull request): `./mvnw -C -B -e -V clean install` on JDK 21 and 25, and the doc-layer checks in a job of their own.
 
 ## Skills this project follows
 
