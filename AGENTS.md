@@ -34,7 +34,8 @@ Every fact lives in exactly one of these; the others link to it.
 ## Module map
 
 - `src/main/java/com/vaadin/starter/skeleton/` — the whole app, one package; `Main` is the entry point.
-- `src/main/resources/webapp/` — static files served from the web root (`styles.css`, icons) and the `ROOT` marker.
+- `src/main/resources/webapp/` — static files served from the web root (`styles.css`) and the `ROOT` marker.
+- `src/main/resources/META-INF/resources/icons/icon.png` — the PWA icon, outside `webapp/` because the production build looks for it on the classpath only (Vaadin Boot README, "PWA icon").
 - `src/main/assembly/zip.xml`, `src/main/scripts/app` — the distribution: `lib/` with every runtime jar, `bin/app` building the classpath from it.
 - `src/test/java/com/vaadin/starter/skeleton/` — the browserless tests.
 - `Dockerfile` — two stages: builds the tar.gz, then runs `bin/app` on port 8080; the build and run commands are in its header.
