@@ -28,8 +28,8 @@ Every fact lives in exactly one of these; the others link to it.
 ## Invariants
 
 - **`src/main/resources/webapp/ROOT` stays.** Vaadin Boot finds the web root through that resource and refuses to start without it.
-- **`vaadin-dev` stays `<optional>` in the pom and excluded in `src/main/assembly/zip.xml`.** Dev mode exists only while it is on the classpath, so the zip must not carry it.
-- **A move or rename of `Main` or its package reaches `src/main/scripts/app`, the pom's `exec-maven-plugin` `mainClass` and `MainViewTest`'s `autoDiscoverViews`.** Nothing compiles those strings, so a miss shows only when the zip, `exec:java` or the tests start.
+- **`vaadin-dev` stays `<optional>` in the pom and excluded in `src/main/assembly/zip.xml` and in `.env`'s `-DexcludeArtifactIds`.** Dev mode exists only while it is on the classpath, so neither the zip nor a buildpack build may carry it.
+- **A move or rename of `Main` or its package reaches `src/main/scripts/app`, the `Procfile`, the pom's `exec-maven-plugin` `mainClass` and `MainViewTest`'s `autoDiscoverViews`.** Nothing compiles those strings, so a miss shows only when the zip, the buildpack's app, `exec:java` or the tests start.
 
 ## Module map
 
@@ -39,6 +39,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `src/main/assembly/zip.xml`, `src/main/scripts/app` — the distribution: `lib/` with every runtime jar, `bin/app` building the classpath from it.
 - `src/test/java/com/vaadin/starter/skeleton/` — the browserless tests.
 - `Dockerfile` — two stages: builds the tar.gz, then runs `bin/app` on port 8080; the build and run commands are in its header.
+- `Procfile`, `system.properties`, `.env` — what a Heroku buildpack reads, v-herd.app's included ([Shepherd's guide](https://mvysny.github.io/shepherd-traefik/user/prepare-your-repo.html)): `.env` copies the runtime jars into `target/dependency/`, and the `Procfile` starts `Main` on them and the project's jar.
 
 ## Conventions
 
