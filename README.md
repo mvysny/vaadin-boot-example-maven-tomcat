@@ -13,7 +13,7 @@ a list of jars and a runner script.
 
 > Looking for **Vaadin 23 Maven** version? Please see the [v23 branch](../../tree/v23).
 
-See the live demo at [v-herd.eu/vaadin-boot-example-maven-tomcat/](https://v-herd.eu/vaadin-boot-example-maven-tomcat/)
+See the live demo at [vaadin-boot-example-maven-tomcat.v-herd.app](https://vaadin-boot-example-maven-tomcat.v-herd.app/)
 
 # Documentation
 
